@@ -583,8 +583,14 @@ document.addEventListener('DOMContentLoaded', () => {
         sel.addEventListener('change', (e) => {
             const newLang = e.target.value;
             localStorage.setItem('rebelo_lang', newLang);
-            if (newLang !== currentLang) {
-                window.location.href = languageUrl(newLang);
+            if (newLang === currentLang) return;
+            const target = languageUrl(newLang);
+            // If this page already is that language's URL, translate in place
+            // instead of reloading the same URL (which would silently do nothing).
+            if (target === window.location.href) {
+                applyLanguage(newLang);
+            } else {
+                window.location.href = target;
             }
         });
         sel.innerHTML = '';
