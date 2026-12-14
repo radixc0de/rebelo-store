@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rebelo.shop/sitemap.xml
+Sitemap: https://rebelo.shop/sitemap.txt
